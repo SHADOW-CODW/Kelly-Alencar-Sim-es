@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Para Kelly Alencar Simões ❤️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Fundo escuro vinho/rubi estático de altíssima performance (sem repaints) */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #16040b;
+      background-image: radial-gradient(circle at 50% 25%, #3d0c1e 0%, #1d050f 55%, #0f0207 100%);
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    /* Cartão principal leve sem backdrop-filter (evita travamento em celulares) */
+    .romantic-card {
+      background: rgba(28, 9, 18, 0.92);
+      border: 1px solid rgba(251, 113, 133, 0.28);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Texto com degradê elegante sem animação pesada */
+    .text-rose-gold {
+      background: linear-gradient(135deg, #fecdd3 0%, #fde68a 50%, #fb7185 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Botão SIM otimizado para GPU */
+    .btn-sim {
+      background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+      box-shadow: 0 8px 24px rgba(225, 29, 72, 0.45);
+      touch-action: manipulation;
+      will-change: transform;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+    .btn-sim:active {
+      transform: scale(0.95) !important;
+    }
+
+    /* Botão NÃO fujão acelerado por GPU (translate3d) */
+    .btn-nao {
+      touch-action: manipulation;
+      will-change: transform;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    }
+
+    /* Animação suave de entrada dos parágrafos da carta */
+    .reveal-line {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+    .reveal-line.visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Partículas de fundo 100% GPU (apenas transform e opacity) */
+    .bg-particle {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translate3d(var(--start-x), 105vh, 0) scale(var(--scale));
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.35;
+      }
+      85% {
+        opacity: 0.3;
+      }
+      100% {
+        transform: translate3d(var(--end-x), -10vh, 0) scale(var(--scale));
+        opacity: 0;
+      }
+    }
+
+    /* Partículas da explosão de rosas (auto-removidas após animação) */
+    .burst-particle {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 60;
+      will-change: transform, opacity;
+    }
+  </style>
+</head>
+<body class="font-sans text-rose-50 flex items-center justify-center p-4">
+
+  <!-- Camada leve de corações no fundo (máx 14 elementos GPU) -->
+  <div id="bgLayer" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+  <!-- Camada para explosão de rosas e pétalas -->
+  <div id="burstLayer" class="fixed inset-0 pointer-events-none overflow-hidden z-50"></div>
+
+  <!-- Controle discreto de som (Web Audio API) -->
+  <button id="btnAudioToggle" type="button" aria-label="Alternar som" class="fixed top-4 right-4 z-40 px-3 py-1.5 rounded-full bg-rose-950/80 border border-rose-400/30 text-rose-200 text-xs font-medium flex items-center gap-1.5 active:scale-95 transition-transform">
+    <span id="audioIcon">🔇</span>
+    <span id="audioLabel">Som</span>
+  </button>
+
+  <!-- Cartão Central -->
+  <main id="mainCard" class="romantic-card relative z-10 w-full max-w-md rounded-3xl p-6 sm:p-8 text-center">
+    
+    <!-- TELA 1: O PEDIDO -->
+    <section id="proposalScreen" class="space-y-5">
+      <!-- Cabeçalho -->
+      <div class="space-y-1">
+        <span class="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-amber-300/90">
+          ✨ Especialmente para você ✨
+        </span>
+        <h1 class="font-serif text-2xl sm:text-3xl font-bold text-rose-gold">
+          Para Kelly Alencar Simões ❤️
+        </h1>
+      </div>
+
+      <!-- Carta / Declaração com aparição fluida -->
+      <div id="letterBox" class="bg-black/35 rounded-2xl p-4 sm:p-5 border border-rose-300/15 text-left space-y-3 relative">
+        <p id="line1" class="reveal-line text-rose-100/95 text-sm sm:text-[15px] leading-relaxed">
+          "Sei que não sou a melhor pessoa do mundo, mas estou disposto a aprender e cuidar de você. Você é muito especial para mim."
+        </p>
+        <p id="line2" class="reveal-line text-rose-100/95 text-sm sm:text-[15px] leading-relaxed">
+          "Sei que às vezes deixo no vácuo e demoro pra responder, mas faz parte... e eu prometo mudar por você!"
+        </p>
+        <div id="skipWrapper" class="pt-1 text-right">
+          <button id="btnSkip" type="button" class="text-[11px] text-rose-300/70 hover:text-rose-200 underline underline-offset-2">
+            Mostrar tudo agora
+          </button>
+        </div>
+      </div>
+
+      <!-- Pergunta Principal -->
+      <div id="questionBlock" class="reveal-line pt-1 space-y-2">
+        <div class="flex items-center justify-center gap-2 opacity-60">
+          <span class="h-px w-10 bg-rose-400"></span>
+          <span class="text-xs text-rose-300">🌹</span>
+          <span class="h-px w-10 bg-rose-400"></span>
+        </div>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-white leading-snug">
+          Você, <span class="text-rose-300">Kelly Alencar Simões</span>, aceita namorar comigo, <span class="text-amber-200">Italo de Souza Fernandes</span>?
+        </h2>
+      </div>
+
+      <!-- Área dos Botões -->
+      <div id="buttonsContainer" class="reveal-line pt-3 pb-1 flex items-center justify-center gap-4 min-h-[72px]">
+        <!-- Botão SIM -->
+        <button id="btnSim" type="button" class="btn-sim px-7 py-3.5 rounded-full text-white font-bold text-base sm:text-lg tracking-wide flex items-center justify-center gap-2 cursor-pointer z-20">
+          <span>SIM</span>
+          <span>💖</span>
+        </button>
+
+        <!-- Botão NÃO (Fica ao lado inicialmente e depois foge pela tela) -->
+        <button id="btnNao" type="button" class="btn-nao px-5 py-3 rounded-full bg-white/10 border border-rose-200/25 text-rose-200 font-medium text-sm sm:text-base flex items-center justify-center gap-1.5 cursor-pointer z-30">
+          <span id="naoText">Não</span>
+          <span id="naoEmoji">😅</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- TELA 2: CELEBRAÇÃO FINAL -->
+    <section id="celebrationScreen" class="hidden space-y-5 py-2">
+      <div class="mx-auto w-20 h-20 rounded-full bg-gradient-to-tr from-rose-600 to-amber-400 flex items-center justify-center text-4xl shadow-lg">
+        💍
+      </div>
+
+      <div class="space-y-1">
+        <p class="text-xs uppercase tracking-[0.25em] text-amber-300 font-semibold">
+          Oficialmente namorados
+        </p>
+        <h2 class="font-script text-5xl sm:text-6xl text-rose-gold py-1">
+          Ela disse SIM! ❤️
+        </h2>
+        <p class="font-serif text-lg sm:text-xl font-bold text-white">
+          Kelly & Italo
+        </p>
+      </div>
+
+      <div class="bg-black/35 rounded-2xl p-4 sm:p-5 border border-rose-300/20 space-y-2.5">
+        <p class="text-rose-100/95 text-sm sm:text-[15px] leading-relaxed">
+          Prometo cuidar de você, valorizar cada momento ao seu lado e responder suas mensagens bem rapidinho! Obrigado por me fazer o cara mais feliz hoje. 🌹✨
+        </p>
+        <p id="todayDate" class="text-xs font-semibold text-amber-200/90 pt-1"></p>
+      </div>
+
+      <div class="pt-1">
+        <button id="btnMoreRoses" type="button" class="btn-sim px-6 py-3 rounded-full text-white font-semibold text-sm sm:text-base inline-flex items-center gap-2 cursor-pointer">
+          <span>Soltar mais rosas!</span>
+          <span>🌹💖</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================
+    // 1. SINTETIZADOR ROMÂNTICO LEVE (WEB AUDIO API - ZERO LAG)
+    // =========================================================
+    let audioCtx = null;
+    let isMuted = false;
+    let melodyTimer = null;
+
+    const btnAudioToggle = document.getElementById('btnAudioToggle');
+    const audioIcon = document.getElementById('audioIcon');
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSoftNote(freq, duration = 0.6, delay = 0) {
+      if (isMuted || !audioCtx) return;
+      try {
+        const now = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.06, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + duration);
+      } catch (e) {}
+    }
+
+    function playRomanticChord() {
+      initAudio();
+      if (isMuted) return;
+      // Arpejo doce (Dó maior com sétima maior e nona)
+      const notes = [523.25, 659.25, 783.99, 987.77, 1174.66];
+      notes.forEach((freq, idx) => {
+        playSoftNote(freq, 1.1, idx * 0.14);
+      });
+    }
+
+    btnAudioToggle.addEventListener('click', () => {
+      initAudio();
+      isMuted = !isMuted;
+      audioIcon.textContent = isMuted ? '🔇' : '🎵';
+      if (!isMuted) playSoftNote(659.25, 0.35, 0);
+    });
+
+    // =========================================================
+    // 2. APARIÇÃO SUAVE DA CARTA (60 FPS SEM TRAVAMENTOS)
+    // =========================================================
+    const line1 = document.getElementById('line1');
+    const line2 = document.getElementById('line2');
+    const questionBlock = document.getElementById('questionBlock');
+    const buttonsContainer = document.getElementById('buttonsContainer');
+    const skipWrapper = document.getElementById('skipWrapper');
+    const btnSkip = document.getElementById('btnSkip');
+
+    let revealTimers = [];
+
+    function revealAllImmediately() {
+      revealTimers.forEach(clearTimeout);
+      line1.classList.add('visible');
+      line2.classList.add('visible');
+      questionBlock.classList.add('visible');
+      buttonsContainer.classList.add('visible');
+      skipWrapper.classList.add('hidden');
+    }
+
+    revealTimers.push(setTimeout(() => line1.classList.add('visible'), 250));
+    revealTimers.push(setTimeout(() => line2.classList.add('visible'), 1300));
+    revealTimers.push(setTimeout(() => {
+      questionBlock.classList.add('visible');
+      buttonsContainer.classList.add('visible');
+      skipWrapper.classList.add('hidden');
+    }, 2350));
+
+    btnSkip.addEventListener('click', revealAllImmediately);
+
+    // =========================================================
+    // 3. PARTÍCULAS DE FUNDO 100% GPU (MÁX. 14 CORAÇÕES)
+    // =========================================================
+    const bgLayer = document.getElementById('bgLayer');
+    const bgIcons = ['❤️', '💖', '🌹', '✨'];
+
+    function initBackgroundParticles() {
+      const count = 14;
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'bg-particle';
+        el.textContent = bgIcons[i % bgIcons.length];
+        const startX = Math.random() * 95;
+        const endX = startX + (Math.random() * 16 - 8);
+        const scale = (Math.random() * 0.5 + 0.65).toFixed(2);
+        const duration = (Math.random() * 7 + 9).toFixed(1);
+        const delay = -(Math.random() * 12).toFixed(1);
+
+        el.style.setProperty('--start-x', `${startX}vw`);
+        el.style.setProperty('--end-x', `${endX}vw`);
+        el.style.setProperty('--scale', scale);
+        el.style.fontSize = '18px';
+        el.style.animationDuration = `${duration}s`;
+        el.style.animationDelay = `${delay}s`;
+        frag.appendChild(el);
+      }
+      bgLayer.appendChild(frag);
+    }
+    initBackgroundParticles();
+
+    // =========================================================
+    // 4. BOTÃO "NÃO" FUJÃO + CRESCIMENTO DO BOTÃO "SIM"
+    // =========================================================
+    const btnSim = document.getElementById('btnSim');
+    const btnNao = document.getElementById('btnNao');
+    const naoText = document.getElementById('naoText');
+    const naoEmoji = document.getElementById('naoEmoji');
+
+    const dodgePhrases = [
+      { text: "Tem certeza?", emoji: "🤨" },
+      { text: "Ops, errou!", emoji: "😅" },
+      { text: "Tenta de novo 😂", emoji: "🏃‍♂️" },
+      { text: "Esse botão tá quebrado", emoji: "🛠️" },
+      { text: "Aperta o Sim logo ❤️", emoji: "💖" },
+      { text: "Não vai dar!", emoji: "😜" },
+      { text: "Quase lá... SQN!", emoji: "💨" }
+    ];
+
+    let dodgeCount = 0;
+    let isDetached = false;
+    let simScale = 1;
+
+    function dodgeNoButton(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+
+      // Garante que tudo já esteja visível se ela tentar clicar rápido
+      revealAllImmediately();
+
+      // Atualiza texto divertido
+      const item = dodgePhrases[dodgeCount % dodgePhrases.length];
+      naoText.textContent = item.text;
+      naoEmoji.textContent = item.emoji;
+      dodgeCount++;
+
+      // Faz o botão SIM crescer suavemente (limite máximo de 1.45x para não quebrar o layout)
+      simScale = Math.min(1.45, simScale + 0.07);
+      btnSim.style.transform = `scale(${simScale.toFixed(2)})`;
+
+      // Desanexa o botão NÃO para o body na primeira tentativa para mover livremente via GPU
+      if (!isDetached) {
+        isDetached = true;
+        const rect = btnNao.getBoundingClientRect();
+        document.body.appendChild(btnNao);
+        btnNao.style.position = 'fixed';
+        btnNao.style.top = '0px';
+        btnNao.style.left = '0px';
+        btnNao.style.margin = '0';
+        btnNao.style.transform = `translate3d(${rect.left}px, ${rect.top}px, 0)`;
+        // Força reflow rápido antes de aplicar nova posição animada
+        void btnNao.offsetWidth;
+      }
+
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const naoRect = btnNao.getBoundingClientRect();
+      const simRect = btnSim.getBoundingClientRect();
+
+      const btnW = naoRect.width || 140;
+      const btnH = naoRect.height || 46;
+      const margin = 16;
+
+      const maxX = Math.max(margin, vw - btnW - margin);
+      const maxY = Math.max(margin, vh - btnH - margin);
+
+      let targetX = margin;
+      let targetY = margin;
+      let tries = 0;
+
+      // Procura posição segura longe das bordas e sem sobrepor o botão SIM
+      do {
+        targetX = Math.floor(margin + Math.random() * (maxX - margin));
+        targetY = Math.floor(margin + Math.random() * (maxY - margin));
+        tries++;
+
+        const overlapsSim = !(
+          targetX + btnW < simRect.left - 12 ||
+          targetX > simRect.right + 12 ||
+          targetY + btnH < simRect.top - 12 ||
+          targetY > simRect.bottom + 12
+        );
+
+        const farEnough = Math.hypot(targetX - naoRect.left, targetY - naoRect.top) > 85;
+
+        if (!overlapsSim && farEnough) break;
+      } while (tries < 20);
+
+      const tilt = (Math.random() - 0.5) * 16;
+      btnNao.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) rotate(${tilt.toFixed(1)}deg)`;
+    }
+
+    // Resposta instantânea no PC (mouseover) e no Celular (touchstart / pointerdown)
+    btnNao.addEventListener('mouseover', dodgeNoButton);
+    btnNao.addEventListener('touchstart', dodgeNoButton, { passive: false });
+    btnNao.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse') dodgeNoButton(e);
+    });
+    btnNao.addEventListener('click', dodgeNoButton);
+
+    // =========================================================
+    // 5. EXPLOSÃO OTIMIZADA DE ROSAS E PÉTALAS (60 FPS GPU)
+    // =========================================================
+    const burstLayer = document.getElementById('burstLayer');
+    const burstIcons = ['🌹', '🌹', '❤️', '💖', '🌸', '✨', '🌷'];
+
+    function launchRosesBurst(originX, originY, total = 42) {
+      const frag = document.createDocumentFragment();
+      const created = [];
+
+      for (let i = 0; i < total; i++) {
+        const el = document.createElement('span');
+        el.className = 'burst-particle';
+        el.textContent = burstIcons[i % burstIcons.length];
+        el.style.fontSize = `${Math.floor(Math.random() * 14 + 18)}px`;
+
+        const angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.4;
+        const velocity = Math.random() * 190 + 95;
+        const endX = originX + Math.cos(angle) * velocity;
+        const endY = originY + Math.sin(angle) * velocity + (Math.random() * 160 + 80);
+        const rot = Math.floor((Math.random() - 0.5) * 540);
+        const duration = Math.floor(Math.random() * 600 + 1100);
+
+        el.style.transform = `translate3d(${originX}px, ${originY}px, 0) scale(0.4)`;
+        el.style.opacity = '1';
+
+        frag.appendChild(el);
+        created.push({ el, originX, originY, endX, endY, rot, duration });
+      }
+
+      burstLayer.appendChild(frag);
+
+      // Anima usando Web Animations API (roda 100% na thread da GPU)
+      created.forEach((p) => {
+        const anim = p.el.animate(
+          [
+            {
+              transform: `translate3d(${p.originX}px, ${p.originY}px, 0) scale(0.4) rotate(0deg)`,
+              opacity: 1
+            },
+            {
+              transform: `translate3d(${(p.originX + p.endX) / 2}px, ${p.originY - 70}px, 0) scale(1.15) rotate(${p.rot * 0.5}deg)`,
+              opacity: 1,
+              offset: 0.38
+            },
+            {
+              transform: `translate3d(${p.endX}px, ${p.endY}px, 0) scale(0.85) rotate(${p.rot}deg)`,
+              opacity: 0
+            }
+          ],
+          {
+            duration: p.duration,
+            easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+            fill: 'forwards'
+          }
+        );
+
+        anim.onfinish = () => p.el.remove();
+      });
+    }
+
+    // =========================================================
+    // 6. TRANSIÇÃO PARA A TELA FINAL AO CLICAR NO "SIM"
+    // =========================================================
+    const proposalScreen = document.getElementById('proposalScreen');
+    const celebrationScreen = document.getElementById('celebrationScreen');
+    const todayDateEl = document.getElementById('todayDate');
+    const btnMoreRoses = document.getElementById('btnMoreRoses');
+
+    // Formata data atual em português
+    const now = new Date();
+    const formattedDate = now.toLocaleDateString('pt-BR', {
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric'
+    });
+    todayDateEl.textContent = `📅 ${formattedDate}`;
+
+    btnSim.addEventListener('click', (e) => {
+      // Remove o botão Não da tela
+      btnNao.remove();
+
+      // Ativa som automático caso ainda não tenha interagido
+      if (isMuted) {
+        isMuted = false;
+        audioIcon.textContent = '🎵';
+      }
+      playRomanticChord();
+
+      // Coordenadas exatas do botão SIM
+      const rect = btnSim.getBoundingClientRect();
+      const x = e.clientX || rect.left + rect.width / 2;
+      const y = e.clientY || rect.top + rect.height / 2;
+
+      // Explosão inicial + segunda onda leve
+      launchRosesBurst(x, y, 45);
+      setTimeout(() => {
+        launchRosesBurst(window.innerWidth * 0.5, window.innerHeight * 0.32, 35);
+      }, 320);
+
+      // Troca para a tela de celebração
+      proposalScreen.classList.add('hidden');
+      celebrationScreen.classList.remove('hidden');
+    });
+
+    btnMoreRoses.addEventListener('click', (e) => {
+      playRomanticChord();
+      const rect = btnMoreRoses.getBoundingClientRect();
+      const x = e.clientX || rect.left + rect.width / 2;
+      const y = e.clientY || rect.top + rect.height / 2;
+      launchRosesBurst(x, y, 40);
+    });
+  </script>
+</body>
+</html>
+```
